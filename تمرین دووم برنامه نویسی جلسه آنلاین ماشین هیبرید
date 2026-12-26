@@ -1,0 +1,31 @@
+
+class Vehicle:
+    def move(self):
+        print("Vehicle is moving")
+
+
+class HybridCar(Vehicle):
+
+    def __init__(self, battery_kwh, tank_capacity):
+        self.battery_kwh = battery_kwh
+        self.tank_capacity = tank_capacity
+
+    def charge(self, amount):
+        self.battery_kwh += amount
+        print("Battery charged:", self.battery_kwh)
+
+    def refuel(self, amount):
+        self.tank_capacity += amount
+        print("Fuel added:", self.tank_capacity)
+
+    def move(self):
+        print("Hybrid car can move using electric or gasoline motor")
+
+
+# Create an object
+car = HybridCar(50, 40)
+
+# Run methods
+car.charge(10)
+car.refuel(20)
+car.move()
